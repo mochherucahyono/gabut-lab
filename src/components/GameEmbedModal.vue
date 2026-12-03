@@ -7,7 +7,6 @@ import {
   Loader2,
   AlertTriangle,
   RotateCw,
-  Sparkles,
 } from 'lucide-vue-next';
 import { normalizeSafeExternalUrl } from '../utils/urlValidator.js';
 
@@ -132,55 +131,42 @@ onUnmounted(() => {
     role="dialog"
     aria-modal="true"
     :aria-labelledby="`embed-modal-title-${game?.id ?? 'game'}`"
-    class="fixed inset-0 z-50 flex items-stretch justify-center bg-zinc-950/60 backdrop-blur-xs sm:items-center sm:p-5"
+    class="fixed inset-0 z-50 flex items-stretch justify-center bg-zinc-900/50 sm:items-center sm:p-6"
   >
     <div
-      class="relative flex h-dvh w-full flex-col overflow-hidden bg-white shadow-2xl sm:h-auto sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-[2rem] sm:border sm:border-zinc-200/90"
+      class="relative flex h-dvh w-full flex-col overflow-hidden bg-white sm:h-auto sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-xl sm:border sm:border-zinc-200"
     >
-      <!-- Header Selalu Terlihat -->
+      <!-- Header -->
       <header
-        class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-zinc-200/80 bg-white px-4 py-3.5 sm:px-6"
+        class="flex shrink-0 items-center justify-between gap-3 border-b border-zinc-200 bg-white px-4 py-3 sm:px-5"
       >
-        <div class="flex min-w-0 items-center gap-2.5">
-          <span
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-blue-200/80 bg-blue-50 text-blue-600"
+        <div class="flex min-w-0 items-center gap-2">
+          <h2
+            :id="`embed-modal-title-${game?.id ?? 'game'}`"
+            class="truncate text-base font-semibold tracking-tight text-zinc-900"
           >
-            <Sparkles class="h-4 w-4" />
+            {{ game?.title || 'Demo game' }}
+          </h2>
+          <span
+            v-if="game?.category"
+            class="hidden shrink-0 rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 sm:inline-flex"
+          >
+            {{ game.category }}
           </span>
-
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h2
-                :id="`embed-modal-title-${game?.id ?? 'game'}`"
-                class="truncate text-base font-bold tracking-tight text-zinc-900 sm:text-lg"
-              >
-                {{ game?.title || 'Demo Game' }}
-              </h2>
-              <span
-                v-if="game?.category"
-                class="hidden shrink-0 rounded-full border border-blue-200/70 bg-blue-50 px-3 py-0.5 text-xs font-semibold text-blue-700 sm:inline-flex"
-              >
-                {{ game.category }}
-              </span>
-            </div>
-            <p class="truncate text-xs text-zinc-500">
-              Mode Embed · Geser ke bawah/kanan atau tekan Esc untuk menutup
-            </p>
-          </div>
         </div>
 
-        <!-- Kontrol Header (Ukuran Nyaman untuk Layar Sentuh) -->
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
           <a
             v-if="safeDemoUrl"
             :href="safeDemoUrl"
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="`Buka ${game?.title || 'demo'} di tab baru`"
-            class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-blue-700 active:scale-95 sm:px-4 sm:text-sm"
+            :title="`Buka ${game?.title || 'demo'} di tab baru`"
+            class="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             <ExternalLink class="h-4 w-4" />
-            <span>Tab Baru</span>
+            <span class="hidden sm:inline">Tab baru</span>
           </a>
 
           <a
@@ -189,7 +175,8 @@ onUnmounted(() => {
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="`Buka repositori GitHub ${game?.title || 'game'} di tab baru`"
-            class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-all hover:border-zinc-300 hover:bg-zinc-50 active:scale-95 sm:px-4 sm:text-sm"
+            :title="`Buka repositori GitHub ${game?.title || 'game'}`"
+            class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-blue-600"
           >
             <Github class="h-4 w-4" />
             <span class="hidden sm:inline">GitHub</span>
@@ -201,31 +188,31 @@ onUnmounted(() => {
             @click="handleClose"
             aria-label="Tutup embed game"
             title="Tutup (Esc)"
-            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200/90 bg-zinc-50 text-zinc-600 transition-colors hover:bg-rose-50 hover:text-rose-600 active:scale-95"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-blue-600"
           >
             <X class="h-5 w-5" />
           </button>
         </div>
       </header>
 
-      <!-- Area Viewport Game -->
-      <div class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-zinc-950 p-2 sm:p-5">
+      <!-- Viewport game -->
+      <div class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-zinc-100 p-2 sm:p-4">
         <div
-          class="relative flex h-full w-full max-w-5xl items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 sm:aspect-video sm:h-auto sm:max-h-full"
+          class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-white sm:aspect-video sm:h-auto sm:max-h-full"
         >
-          <!-- State Loading -->
+          <!-- Loading -->
           <div
             v-if="safeDemoUrl && isLoading && !hasEmbedError"
-            class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-zinc-900/90 px-4 text-center text-zinc-200"
+            class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white px-4 text-center"
           >
-            <Loader2 class="h-8 w-8 animate-spin text-blue-400" />
-            <p class="text-sm font-semibold">Memuat demo {{ game?.title }}...</p>
-            <p class="max-w-md text-xs text-zinc-400">
-              Menyiapkan tampilan game di dalam frame. Jika tidak kunjung tampil, situs mungkin memblokir embed.
+            <Loader2 class="h-7 w-7 animate-spin text-blue-600" />
+            <p class="text-sm font-medium text-zinc-900">Memuat {{ game?.title }}</p>
+            <p class="max-w-md text-sm text-zinc-500">
+              Jika tidak kunjung tampil, situs mungkin memblokir embed.
             </p>
           </div>
 
-          <!-- Iframe Aman -->
+          <!-- Iframe -->
           <iframe
             v-if="safeDemoUrl && !hasEmbedError"
             :key="iframeKey"
@@ -239,23 +226,21 @@ onUnmounted(() => {
             class="block h-full w-full border-0 bg-white"
           />
 
-          <!-- Fallback Jika Gagal / Ditolak / URL Tidak Valid -->
+          <!-- Fallback -->
           <div
             v-else
             class="flex max-w-md flex-col items-center justify-center gap-4 px-6 py-8 text-center"
           >
-            <div
-              class="flex h-12 w-12 items-center justify-center rounded-full border border-amber-300/40 bg-amber-400/15 text-amber-300"
-            >
-              <AlertTriangle class="h-6 w-6" />
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 text-zinc-500">
+              <AlertTriangle class="h-5 w-5" />
             </div>
 
             <div>
-              <h3 class="text-base font-bold text-white sm:text-lg">
+              <h3 class="text-base font-semibold text-zinc-900">
                 Demo tidak mendukung embed
               </h3>
-              <p class="mt-1 text-xs leading-relaxed text-zinc-300 sm:text-sm">
-                Situs eksternal untuk <strong>{{ game?.title || 'game ini' }}</strong> menolak dimuat di dalam iframe atau tautan embed tidak tersedia. Anda tetap dapat memainkannya langsung di tab baru.
+              <p class="mt-1 text-sm leading-relaxed text-zinc-600">
+                Situs <span class="font-medium text-zinc-900">{{ game?.title || 'game ini' }}</span> menolak dimuat di dalam frame, atau tautan embed tidak tersedia. Kamu tetap bisa memainkannya di tab baru.
               </p>
             </div>
 
@@ -265,29 +250,29 @@ onUnmounted(() => {
                 :href="safeDemoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-10 items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white transition-all hover:bg-blue-700 active:scale-95 sm:text-sm"
+                class="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <ExternalLink class="h-4 w-4" />
-                <span>Buka di Tab Baru</span>
+                <span>Buka di tab baru</span>
               </a>
 
               <button
                 v-if="safeDemoUrl"
                 type="button"
                 @click="handleRetryIframe"
-                class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:bg-zinc-700 active:scale-95 sm:text-sm"
+                class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-blue-600"
               >
-                <RotateCw class="h-3.5 w-3.5" />
-                <span>Coba Muat Ulang</span>
+                <RotateCw class="h-4 w-4 text-zinc-500" />
+                <span>Muat ulang</span>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Footer Ringkas di Dalam Modal -->
+      <!-- Footer -->
       <footer
-        class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 bg-zinc-50/80 px-4 py-2.5 text-xs text-zinc-600 sm:px-6"
+        class="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-500 sm:px-5"
       >
         <span class="line-clamp-1">
           {{ game?.notes || game?.description || 'Selamat bermain!' }}
@@ -297,9 +282,9 @@ onUnmounted(() => {
           v-if="safeDemoUrl && !hasEmbedError"
           type="button"
           @click="hasEmbedError = true"
-          class="shrink-0 font-semibold text-blue-600 underline-offset-2 hover:underline"
+          class="shrink-0 font-medium text-blue-600 hover:underline"
         >
-          Frame bermasalah? Buka opsi tab baru
+          Frame bermasalah?
         </button>
       </footer>
     </div>

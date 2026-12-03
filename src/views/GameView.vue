@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onUnmounted } from 'vue';
 import { RouterLink } from 'vue-router';
-import { Search, X, Heart, History, Sparkles } from 'lucide-vue-next';
+import { Search, X, Heart, History } from 'lucide-vue-next';
 import { gamesList } from '../data/games.js';
 import { useGameLibrary } from '../composables/useGameLibrary.js';
 import { isSafeExternalUrl } from '../utils/urlValidator.js';
@@ -89,53 +89,40 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-    <!-- Header Section -->
+  <div>
+    <!-- Header -->
     <section class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <div
-          class="mb-2.5 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600"
-        >
-          <span class="flex items-center gap-1">
-            <span class="h-2 w-2 rounded-full bg-blue-500" />
-            <span class="h-2 w-2 rounded-full bg-rose-500" />
-            <span class="h-2 w-2 rounded-full bg-amber-400" />
-            <span class="h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          <span>Katalog Eksperimen</span>
-        </div>
-        <h1 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
-          Koleksi Mini-Game
+      <div class="max-w-2xl">
+        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
+          Koleksi mini-game
         </h1>
-        <p class="mt-1 text-base leading-relaxed text-zinc-600 sm:text-lg lg:text-xl">
-          Mainkan game langsung di layar embed atau buka di tab baru, simpan favoritmu, dan lihat riwayat bermain.
+        <p class="mt-2 text-base leading-relaxed text-zinc-600">
+          Mainkan langsung di layar embed atau buka di tab baru, simpan favoritmu, dan lihat riwayat bermain.
         </p>
       </div>
 
-      <!-- Quick Link ke Riwayat -->
       <RouterLink
         to="/riwayat"
-        class="inline-flex items-center gap-2 self-start rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 shadow-2xs transition-all hover:border-emerald-300 hover:bg-emerald-50/50 hover:text-emerald-700 sm:self-auto"
+        class="inline-flex items-center gap-2 self-start rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-blue-600 sm:self-auto"
       >
-        <History class="h-3.5 w-3.5 text-emerald-600" />
+        <History class="h-4 w-4 text-zinc-500" />
         <span>Riwayat</span>
         <span
           v-if="historyCount > 0"
-          class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"
+          class="rounded-md bg-blue-50 px-1.5 py-0.5 text-xs font-semibold text-blue-700"
         >
           {{ historyCount }}
         </span>
       </RouterLink>
     </section>
 
-    <!-- Toolbar: Semua / Favorit + Kategori + Pencarian -->
-    <section class="mb-8 space-y-4 rounded-3xl border border-zinc-200/80 bg-zinc-50/60 p-4 sm:p-5">
+    <!-- Toolbar -->
+    <section class="mb-8 space-y-4 border-y border-zinc-200 py-4">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <!-- Segmented Switch: Semua / Favorit -->
         <div
           role="tablist"
           aria-label="Filter koleksi game"
-          class="inline-flex rounded-full border border-zinc-200 bg-white p-1"
+          class="inline-flex self-start rounded-lg bg-zinc-100 p-1"
         >
           <button
             type="button"
@@ -143,14 +130,13 @@ onUnmounted(() => {
             :aria-selected="collectionTab === 'all'"
             @click="collectionTab = 'all'"
             :class="[
-              'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-all',
+              'rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-blue-600',
               collectionTab === 'all'
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'bg-white text-zinc-900 shadow-xs'
                 : 'text-zinc-600 hover:text-zinc-900'
             ]"
           >
-            <Sparkles class="h-3.5 w-3.5" />
-            <span>Semua ({{ gamesList.length }})</span>
+            Semua ({{ gamesList.length }})
           </button>
 
           <button
@@ -159,53 +145,52 @@ onUnmounted(() => {
             :aria-selected="collectionTab === 'favorites'"
             @click="collectionTab = 'favorites'"
             :class="[
-              'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-all',
+              'inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-blue-600',
               collectionTab === 'favorites'
-                ? 'bg-rose-500 text-white shadow-2xs'
+                ? 'bg-white text-zinc-900 shadow-xs'
                 : 'text-zinc-600 hover:text-zinc-900'
             ]"
           >
-            <Heart :class="['h-3.5 w-3.5', collectionTab === 'favorites' ? 'fill-current' : '']" />
+            <Heart :class="['h-3.5 w-3.5', collectionTab === 'favorites' ? 'fill-blue-600 text-blue-600' : '']" />
             <span>Favorit ({{ favoriteCount }})</span>
           </button>
         </div>
 
-        <!-- Search Box -->
         <div class="relative w-full sm:w-72">
           <Search
-            class="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
+            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
           />
           <input
             v-model="searchQuery"
             type="text"
             aria-label="Cari judul, deskripsi, atau stack"
-            placeholder="Cari judul, deskripsi, atau stack..."
-            class="w-full rounded-full border border-zinc-200 bg-white py-2 pl-9 pr-8 text-xs text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-blue-400 focus:outline-none"
+            placeholder="Cari judul, deskripsi, atau stack"
+            class="w-full rounded-lg border border-zinc-200 bg-white py-2 pl-9 pr-9 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
           />
           <button
             v-if="searchQuery"
             type="button"
             @click="searchQuery = ''"
             aria-label="Hapus pencarian"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
+            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
           >
-            <X class="h-3.5 w-3.5" />
+            <X class="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      <!-- Category Pills -->
-      <div class="flex flex-wrap items-center gap-1.5 pt-1">
+      <!-- Kategori: scroll horizontal di mobile, wrap di desktop -->
+      <div class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         <button
           v-for="category in categories"
           :key="category"
           type="button"
           @click="selectedCategory = category"
           :class="[
-            'rounded-full px-3.5 py-1.5 text-xs font-medium transition-all',
+            'shrink-0 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
             selectedCategory === category
-              ? 'bg-zinc-900 text-white shadow-2xs'
-              : 'border border-zinc-200/80 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900'
+              ? 'border-blue-600 bg-blue-600 text-white'
+              : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
           ]"
         >
           {{ category }}
@@ -213,10 +198,10 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- Game Grid -->
+    <!-- Grid -->
     <section
       v-if="filteredGames.length > 0"
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
     >
       <GameCard
         v-for="game in filteredGames"
@@ -227,44 +212,42 @@ onUnmounted(() => {
       />
     </section>
 
-    <!-- Empty State: Belum Ada Favorit -->
+    <!-- Kosong: belum ada favorit -->
     <section
       v-else-if="isEmptyFavoritesOnly"
-      class="rounded-3xl border border-dashed border-rose-200 bg-rose-50/40 px-6 py-16 text-center"
+      class="rounded-lg border border-dashed border-zinc-300 px-6 py-16 text-center"
     >
-      <div
-        class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-500 shadow-2xs"
-      >
+      <div class="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
         <Heart class="h-5 w-5" />
       </div>
-      <h2 class="mb-1 text-base font-semibold text-zinc-900">Belum ada game favorit</h2>
-      <p class="mx-auto mb-5 max-w-md text-xs leading-relaxed text-zinc-600">
-        Klik ikon hati pada kartu atau detail game yang kamu suka untuk menyimpannya di daftar favoritmu.
+      <h2 class="text-base font-semibold text-zinc-900">Belum ada game favorit</h2>
+      <p class="mx-auto mb-6 mt-1 max-w-md text-sm leading-relaxed text-zinc-600">
+        Klik ikon hati pada kartu atau detail game untuk menyimpannya di sini.
       </p>
       <button
         type="button"
         @click="collectionTab = 'all'"
-        class="rounded-full bg-blue-600 px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
+        class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
       >
-        Lihat Semua Game
+        Lihat semua game
       </button>
     </section>
 
-    <!-- Empty State: Filter / Pencarian Kosong -->
+    <!-- Kosong: filter tidak cocok -->
     <section
       v-else
-      class="rounded-3xl border border-dashed border-zinc-200 bg-zinc-50/60 px-6 py-16 text-center"
+      class="rounded-lg border border-dashed border-zinc-300 px-6 py-16 text-center"
     >
-      <h2 class="mb-1 text-base font-semibold text-zinc-900">Tidak ada game yang cocok</h2>
-      <p class="mb-5 text-xs text-zinc-500">
-        Coba ubah kata kunci pencarian, kategori, atau kembali ke daftar semua game.
+      <h2 class="text-base font-semibold text-zinc-900">Tidak ada game yang cocok</h2>
+      <p class="mb-6 mt-1 text-sm text-zinc-600">
+        Ubah kata kunci atau kategori, atau kembali ke semua game.
       </p>
       <button
         type="button"
         @click="resetFilters"
-        class="rounded-full bg-zinc-900 px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800"
+        class="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
       >
-        Reset Filter
+        Reset filter
       </button>
     </section>
 
