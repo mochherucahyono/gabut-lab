@@ -11,7 +11,7 @@ const mobileMenuOpen = ref(false);
 const logoError = ref(false);
 
 const navItems = [
-  { to: '/', label: 'Home', exact: true },
+  { to: '/', label: 'Beranda', exact: true },
   { to: '/game', label: 'Game' },
   { to: '/riwayat', label: 'Riwayat', badge: true },
   { to: '/tentang', label: 'Tentang' },
